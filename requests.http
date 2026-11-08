@@ -1,0 +1,5 @@
+### Buscar un producto en todas las tiendas
+GET http://localhost:8081/api/search?q=switch 2
+
+### Con sinónimos (LOi lo llama "jarra eléctrica")
+GET http://localhost:8081/api/search?q=hervidor electrico
