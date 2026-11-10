@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import ProductCard from './ProductCard.jsx';
+import { bankTheme } from './bankTheme.js';
 
 export default function App({ fetchImpl }) {
   const [query, setQuery] = useState('');
@@ -75,10 +76,18 @@ export default function App({ fetchImpl }) {
                   aria-pressed={storeFilter === s.id}
                   onClick={() => setStoreFilter(storeFilter === s.id ? null : s.id)}
                 >
+                  {s.discovered ? <span title="Encontrada en la web" aria-hidden="true">🌐 </span> : null}
                   {s.name} ({s.count})
                 </button>
               ))}
           </div>
+          {state.data.discovery?.enabled && (
+            <p className="sub" data-testid="discovery">
+              {state.data.discovery.error
+                ? 'No se pudo buscar tiendas nuevas en la web esta vez.'
+                : `🌐 Tiendas nuevas encontradas en la web: ${state.data.discovery.stores}`}
+            </p>
+          )}
           {state.data.stores.some((s) => !s.ok) && (
             <p className="sub" data-testid="store-failures">
               No respondieron: {state.data.stores.filter((s) => !s.ok).map((s) => s.name).join(', ')}
@@ -95,6 +104,7 @@ export default function App({ fetchImpl }) {
                   key={b}
                   type="button"
                   className={`chip ${bankFilter === b ? 'on' : ''}`}
+                  style={{ '--chip': bankTheme(b).color }}
                   aria-pressed={bankFilter === b}
                   onClick={() => setBankFilter(bankFilter === b ? null : b)}
                 >
