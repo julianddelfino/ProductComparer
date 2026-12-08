@@ -46,3 +46,13 @@ button:disabled { opacity:.5; cursor:default; }
 .promo-label { font-weight:500; }
 .promos strong { color:var(--bank); filter:brightness(.85); }
 @media (prefers-color-scheme: dark) { .promos strong { filter:brightness(1.4); } }
+
+.toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:4px 0 12px; }
+.toolbar p { margin:0; }
+.sort { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); }
+.sort select { padding:8px 12px; font-size:14px; border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--fg); cursor:pointer; }
+.sort select:focus { outline:none; border-color:var(--accent); }
+
+.sections { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.section { background:var(--card); color:var(--fg); border:2px solid var(--line); box-shadow:var(--shadow); font-weight:600; }
+.section.on { background:linear-gradient(90deg,var(--accent),var(--accent2)); border-color:transparent; color:#fff; }

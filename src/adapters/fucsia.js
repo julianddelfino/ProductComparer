@@ -11,8 +11,9 @@ export function makeFucsia({ id, name, base }) {
       const a = $el.find('a.tit').first();
       const title = a.find('h3').text().trim() || a.attr('title') || '';
       const url = absUrl($el.find('a.img').attr('href') || a.attr('href'), base);
-      const img = $el.find('a.img img').first();
-      const image = absUrl(img.attr('src') || img.attr('data-src'), base);
+      // Dentro de a.img también hay cocardas ("Últimos días", "Envío gratis") e íconos: se elige la foto del catálogo.
+      const imgs = $el.find('a.img img').toArray().map((i) => $(i).attr('src') || $(i).attr('data-src')).filter(Boolean);
+      const image = absUrl(imgs.find((s) => s.includes('/catalogo/')) || imgs.find((s) => !/grupoproductos|iconos/.test(s)) || imgs[0], base);
       const venta = $el.find('.precios strong.precio.venta').first();
       const price = parsePrice(venta.find('.monto').text());
       const sim = venta.find('.sim').text();

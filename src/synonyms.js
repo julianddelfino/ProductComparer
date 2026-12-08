@@ -15,6 +15,12 @@ export const SYNONYM_GROUPS = [
   ['mouse', 'raton'],
   ['teclado', 'keyboard'],
   ['tablet', 'tableta'],
+  // Muebles
+  ['sofa', 'sillon'],
+  ['ropero', 'placard', 'placar'],
+  ['mesa de luz', 'mesita de luz'],
+  ['comoda', 'cajonera'],
+  ['mesa ratona', 'mesa de centro'],
 ];
 
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
